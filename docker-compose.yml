@@ -1,0 +1,17 @@
+services:
+  mysql-backup-webdav:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mysql-backup-webdav:latest
+    container_name: mysql-backup-webdav
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./backups:/backups
+
+networks:
+  default:
+    name: 1panel-network
+    external: true
